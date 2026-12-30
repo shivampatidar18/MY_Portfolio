@@ -1,0 +1,552 @@
+/* =========================================================
+   SHIVAM PATIDAR — PORTFOLIO STYLES
+   File: static/css/style.css
+   CSS-only visual refresh. Existing templates and behaviour
+   are intentionally left unchanged.
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root {
+    color-scheme: light;
+
+    --page-bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-soft: #f7f9fd;
+
+    --text: #172033;
+    --muted: #65738a;
+
+    --primary: #3158d8;
+    --primary-dark: #2445b8;
+    --accent: #16a394;
+
+    --border: rgba(25, 42, 70, 0.10);
+
+    --shadow-sm: 0 8px 24px rgba(25, 42, 70, 0.06);
+    --shadow-md: 0 18px 48px rgba(25, 42, 70, 0.09);
+    --shadow-lg: 0 24px 60px rgba(25, 42, 70, 0.14);
+
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+
+    --content-width: 1160px;
+}
+
+/* ---------- Reset and base styles ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 8% 12%, rgba(49, 88, 216, 0.045), transparent 25rem),
+        linear-gradient(180deg, #f9fbff 0%, var(--page-bg) 100%);
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    color: #ffffff;
+    background: var(--primary);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+main {
+    width: min(calc(100% - 2rem), var(--content-width));
+    margin-inline: auto;
+}
+
+/* ---------- Navigation ---------- */
+.header {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    width: 100%;
+    min-height: 94px;
+    padding: 0.45rem max(1.25rem, calc((100vw - var(--content-width)) / 2));
+
+    background: rgba(255, 255, 255, 0.91);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(25, 42, 70, 0.045);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.logo {
+    flex: 0 0 auto;
+    width: 128px;
+    height: 82px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.header nav {
+    margin-left: auto;
+}
+
+.header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0.62rem 1rem;
+
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.94rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.header nav a:hover {
+    color: var(--primary);
+    background: rgba(49, 88, 216, 0.075);
+    border-color: rgba(49, 88, 216, 0.10);
+    transform: translateY(-1px);
+}
+
+.header nav a:focus-visible {
+    outline: 3px solid rgba(49, 88, 216, 0.28);
+    outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+/*
+   The current home.html contains an empty .hero section.
+   This uses the existing hero.jpg asset as its visual rather
+   than adding or changing any HTML content.
+   The white gradient conceals the small sample navigation
+   embedded at the top of that image.
+*/
+.hero {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: clamp(1.1rem, 2.8vw, 2rem) 0 clamp(2.8rem, 6vw, 5rem);
+
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #ffffff 8%,
+            rgba(255, 255, 255, 0.92) 11%,
+            rgba(255, 255, 255, 0) 16%
+        ),
+        url("../images/hero.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%, contain;
+
+    border: 1px solid rgba(25, 42, 70, 0.06);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+
+    animation: hero-appear 700ms ease-out both;
+}
+
+/* ---------- Shared section headings ---------- */
+.projects > h2,
+.about > h2,
+.contact > h1 {
+    position: relative;
+    margin: 0 0 2rem;
+    color: var(--text);
+
+    font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+    font-weight: 760;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    text-align: center;
+}
+
+.projects > h2::after,
+.about > h2::after,
+.contact > h1::after {
+    display: block;
+    width: 58px;
+    height: 4px;
+    margin: 0.9rem auto 0;
+
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    content: "";
+}
+
+/* ---------- Projects ---------- */
+.projects {
+    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.project-card {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 240ms ease,
+        box-shadow 240ms ease,
+        border-color 240ms ease;
+}
+
+.project-card img {
+    width: 100%;
+    height: 232px;
+    padding: 0.8rem;
+
+    object-fit: contain;
+    background:
+        linear-gradient(145deg, #f8faff 0%, #eef3fa 100%);
+}
+
+.project-card h3 {
+    margin: 0;
+    padding: 1.1rem 1.2rem 1.3rem;
+
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-align: center;
+}
+
+.project-card:hover {
+    border-color: rgba(49, 88, 216, 0.22);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-6px);
+}
+
+/* ---------- About ---------- */
+.about {
+    max-width: 900px;
+    margin: 0 auto clamp(3rem, 7vw, 5.5rem);
+    padding: clamp(2rem, 5vw, 3.5rem);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.about > h2 {
+    margin-bottom: 1.35rem;
+}
+
+.about p {
+    max-width: 68ch;
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-size: clamp(1rem, 1.45vw, 1.1rem);
+    line-height: 1.9;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+    width: min(100%, 720px);
+    margin: 0 auto clamp(3.5rem, 7vw, 5.5rem);
+    padding: clamp(1.6rem, 4.5vw, 3rem);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.contact > h1 {
+    margin-bottom: 2rem;
+}
+
+.contact form {
+    display: grid;
+    gap: 1rem;
+}
+
+.contact input,
+.contact textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.95rem 1.05rem;
+
+    color: var(--text);
+    background: var(--surface-soft);
+    border: 1px solid rgba(25, 42, 70, 0.13);
+    border-radius: var(--radius-md);
+    outline: none;
+
+    font-size: 1rem;
+    line-height: 1.5;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.contact input {
+    min-height: 54px;
+}
+
+.contact textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.contact input::placeholder,
+.contact textarea::placeholder {
+    color: #8793a6;
+    opacity: 1;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    background: #ffffff;
+    border-color: rgba(49, 88, 216, 0.72);
+    box-shadow: 0 0 0 4px rgba(49, 88, 216, 0.11);
+}
+
+.contact button {
+    justify-self: start;
+    min-height: 52px;
+    padding: 0.85rem 1.5rem;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--primary), #496fe5);
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 22px rgba(49, 88, 216, 0.20);
+
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.contact button:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #365ed2);
+    box-shadow: 0 14px 26px rgba(49, 88, 216, 0.27);
+    transform: translateY(-2px);
+}
+
+.contact button:active {
+    transform: translateY(0);
+}
+
+.contact button:focus-visible {
+    outline: 3px solid rgba(49, 88, 216, 0.30);
+    outline-offset: 4px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    padding: 1.35rem 1rem;
+
+    color: rgba(235, 241, 250, 0.82);
+    background: #131d31;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* ---------- Entrance animation ---------- */
+@keyframes hero-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 760px) {
+    .header {
+        min-height: 82px;
+        gap: 0.75rem;
+        padding: 0.35rem 1rem;
+    }
+
+    .logo {
+        width: 112px;
+        height: 72px;
+    }
+
+    .header nav ul {
+        gap: 0.15rem;
+    }
+
+    .header nav a {
+        min-height: 40px;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    main {
+        width: min(calc(100% - 1.5rem), var(--content-width));
+    }
+
+    .project-card img {
+        height: 215px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    .header {
+        gap: 0.35rem;
+        padding-inline: 0.65rem;
+    }
+
+    .logo {
+        width: 96px;
+        height: 66px;
+    }
+
+    .header nav a {
+        min-height: 38px;
+        padding: 0.48rem 0.58rem;
+        font-size: 0.82rem;
+    }
+
+    main {
+        width: calc(100% - 1.1rem);
+    }
+
+    .hero {
+        margin-top: 0.8rem;
+        margin-bottom: 2.8rem;
+        border-radius: 16px;
+    }
+
+    .projects > h2,
+    .about > h2,
+    .contact > h1 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(1.65rem, 7vw, 2rem);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .project-card img {
+        height: 225px;
+    }
+
+    .about {
+        padding: 1.7rem 1.25rem;
+        border-radius: 20px;
+    }
+
+    .contact {
+        padding: 1.5rem 1.1rem;
+        border-radius: 20px;
+    }
+
+    .contact button {
+        width: 100%;
+    }
+}
+
+/* ---------- Reduced-motion accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
